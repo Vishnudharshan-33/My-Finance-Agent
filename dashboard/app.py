@@ -11,8 +11,8 @@ st.set_page_config(page_title="My Expenses", page_icon="💸", layout="wide")
 
 SB_URL = st.secrets["SUPABASE_URL"].rstrip("/")
 SB_KEY = st.secrets["SUPABASE_KEY"]  # service-role key (kept server-side in Streamlit secrets)
-HEADERS = {"apikey": SB_KEY, "Authorization": f"Bearer {SB_KEY}"}
-
+#HEADERS = {"apikey": SB_KEY, "Authorization": f"Bearer {SB_KEY}"}
+HEADERS = {"apikey": SB_KEY}
 
 # ---- simple password gate (Streamlit Cloud apps are public by URL) ----
 def gate() -> None:
