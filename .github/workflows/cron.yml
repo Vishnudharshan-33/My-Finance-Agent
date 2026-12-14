@@ -1,0 +1,19 @@
+name: scheduled-reports
+on:
+  schedule:
+    - cron: "30 3 * * 0"    # Sundays 09:00 IST  -> weekly summary
+    - cron: "30 15 * * *"   # daily 21:00 IST    -> pending reminder
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call cron function
+        env:
+          FUNCTIONS_URL: ${{ secrets.FUNCTIONS_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          TASK=weekly
+          if [ "$SCHEDULE" = "30 15 * * *" ]; then TASK=pending; fi
+          curl -fsS -X POST "$FUNCTIONS_URL/cron?task=$TASK" -H "x-cron-secret: $CRON_SECRET"

@@ -1,0 +1,10 @@
+project_id = "expense-tracker"
+
+[functions.sms-webhook]
+verify_jwt = false
+
+[functions.telegram-webhook]
+verify_jwt = false
+
+[functions.cron]
+verify_jwt = false
